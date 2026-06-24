@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airline Edge Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #070C18;
+  --panel:   #0C1524;
+  --surface: #08111E;
+  --border:  #1A2E4A;
+  --amber:   #F0A500;
+  --red:     #FF4444;
+  --green:   #34D399;
+  --text:    #C8D4E4;
+  --muted:   #6B7E96;
+  --dim:     #3D5276;
+  --mono:    'Space Mono', 'Courier New', monospace;
+  --sans:    'Inter', system-ui, sans-serif;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html,body { height:100%; }
+body { font-family:var(--sans); background:var(--bg); color:var(--text); display:flex; flex-direction:column; min-height:100vh; }
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+/* ── Top bar ── */
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:11px 24px; background:var(--panel); border-bottom:1px solid var(--border); flex-shrink:0; flex-wrap:wrap; gap:10px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-name { font-family:var(--mono); font-size:15px; font-weight:700; color:var(--amber); letter-spacing:.1em; }
+.brand-tag { font-family:var(--mono); font-size:9px; color:var(--dim); letter-spacing:.15em; }
+#hdr-status { font-family:var(--mono); font-size:10px; color:var(--dim); letter-spacing:.06em; }
+
+/* ── Layout ── */
+.layout { display:flex; flex:1; min-height:0; overflow:hidden; }
+
+/* ── Left sidebar ── */
+.sidebar { width:300px; flex-shrink:0; display:flex; flex-direction:column; border-right:1px solid var(--border); background:var(--surface); overflow-y:auto; }
+.sidebar-section { padding:14px 16px; border-bottom:1px solid var(--border); }
+.sec-label { font-family:var(--mono); font-size:9px; letter-spacing:.18em; color:var(--dim); margin-bottom:10px; }
+label { display:block; font-size:11px; color:var(--muted); margin-bottom:4px; }
+input[type=text], input[type=password], input[type=email], input[type=number], select {
+  width:100%; background:var(--bg); border:1px solid var(--border); border-radius:4px;
+  color:var(--text); font-family:var(--mono); font-size:11px; padding:7px 10px;
+  outline:none; transition:border-color .2s; margin-bottom:10px;
+}
+input:focus, select:focus { border-color:var(--amber); }
+input::placeholder { color:var(--dim); }
+select { appearance:none; cursor:pointer; }
+
+/* Sweep + scan button */
+.sweep-track { position:relative; height:2px; background:var(--border); border-radius:2px; margin-bottom:10px; overflow:hidden; }
+.sweep-glow { position:absolute; top:0; left:0; width:40%; height:100%; background:linear-gradient(90deg,transparent,var(--amber),transparent); display:none; animation:sweep 1.6s ease-in-out infinite; }
+.sweep-glow.on { display:block; }
+@keyframes sweep { 0%{left:-50%} 100%{left:150%} }
+
+.btn-primary { width:100%; padding:11px 0; background:var(--amber); color:var(--bg); border:1px solid var(--amber); border-radius:4px; font-family:var(--mono); font-weight:700; font-size:11px; letter-spacing:.14em; cursor:pointer; transition:all .2s; }
+.btn-primary:hover:not(:disabled) { background:#FFD070; }
+.btn-primary:disabled { background:transparent; color:var(--dim); border-color:var(--border); cursor:not-allowed; }
+.btn-secondary { width:100%; padding:8px 0; background:transparent; color:var(--dim); border:1px solid var(--border); border-radius:4px; font-family:var(--mono); font-size:10px; letter-spacing:.1em; cursor:pointer; transition:all .2s; margin-top:6px; }
+.btn-secondary:hover { color:var(--muted); border-color:var(--dim); }
+.btn-danger { background:transparent; color:var(--red); border:1px solid rgba(255,68,68,.35); border-radius:3px; font-family:var(--mono); font-size:9px; letter-spacing:.08em; cursor:pointer; padding:3px 8px; transition:all .2s; }
+.btn-danger:hover { background:rgba(255,68,68,.08); }
+.btn-small { background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:3px; font-family:var(--mono); font-size:9px; padding:3px 8px; cursor:pointer; transition:all .2s; }
+.btn-small:hover { border-color:var(--muted); }
+
+/* Stats row */
+.stats-row { display:flex; gap:8px; margin-bottom:4px; }
+.stat-box { flex:1; background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:8px 6px; text-align:center; }
+.stat-val { font-family:var(--mono); font-size:18px; font-weight:700; }
+.stat-lbl { font-family:var(--mono); font-size:8px; letter-spacing:.12em; color:var(--dim); margin-top:2px; }
+.stat-box.l4 { border-color:rgba(255,68,68,.35); }
+.stat-box.l4 .stat-val { color:var(--red); }
+.stat-box.l3 { border-color:rgba(240,165,0,.35); }
+.stat-box.l3 .stat-val { color:var(--amber); }
+
+/* Schedule list */
+.sched-item { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:8px 10px; margin-bottom:6px; display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.sched-info { font-size:11px; line-height:1.6; }
+.sched-email { color:var(--text); font-weight:500; word-break:break-all; }
+.sched-meta { font-family:var(--mono); font-size:9px; color:var(--dim); }
+
+/* Toggle accordion */
+.accordion-head { cursor:pointer; display:flex; align-items:center; justify-content:space-between; user-select:none; }
+.accordion-head:hover .sec-label { color:var(--muted); }
+.accordion-body { display:none; }
+.accordion-body.open { display:block; }
+.chevron { font-size:10px; color:var(--dim); transition:transform .2s; }
+.chevron.open { transform:rotate(180deg); }
+.tag-row { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
+.tag { font-family:var(--mono); font-size:9px; color:var(--amber); background:rgba(240,165,0,.1); padding:2px 7px; border-radius:2px; border:1px solid rgba(240,165,0,.2); }
+
+/* ── Main content ── */
+.content { flex:1; display:flex; flex-direction:column; min-width:0; overflow:hidden; }
+
+/* Forum tabs */
+.tabs { display:flex; border-bottom:1px solid var(--border); background:var(--panel); flex-shrink:0; overflow-x:auto; }
+.tab { font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--dim); padding:10px 16px; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:all .2s; display:flex; align-items:center; gap:6px; }
+.tab:hover { color:var(--muted); }
+.tab.active { color:var(--amber); border-bottom-color:var(--amber); }
+.tab .tab-count { font-size:9px; padding:1px 6px; border-radius:10px; background:var(--border); color:var(--muted); }
+.tab.active .tab-count { background:rgba(240,165,0,.15); color:var(--amber); }
+
+/* Feed */
+.feed { flex:1; overflow-y:auto; padding:20px 24px; min-height:0; }
+
+/* States */
+.state-center { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center; gap:12px; }
+.state-icon { font-size:44px; line-height:1; }
+.state-label { font-family:var(--mono); font-size:11px; letter-spacing:.14em; }
+.state-hint { font-size:12px; max-width:300px; line-height:1.6; }
+.scan-steps { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+.scan-step { display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; color:var(--dim); transition:color .35s; }
+.scan-step .sicon { width:14px; text-align:center; }
+.scan-step.active { color:var(--muted); }
+.scan-step.done { color:var(--green); }
+
+/* Signal card */
+.signal-card { border-radius:6px; overflow:hidden; margin-bottom:16px; }
+.signal-card.l4 { background:rgba(255,68,68,.05); border:1px solid rgba(255,68,68,.25); }
+.signal-card.l3 { background:rgba(240,165,0,.05); border:1px solid rgba(240,165,0,.25); }
+
+.card-head { padding:11px 16px; background:rgba(0,0,0,.3); }
+.card-head.l4 { border-bottom:1px solid rgba(255,68,68,.2); }
+.card-head.l3 { border-bottom:1px solid rgba(240,165,0,.2); }
+.card-head-row1 { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:5px; }
+.level-badge { font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.08em; padding:3px 8px; border-radius:2px; border:1px solid; }
+.l4 .level-badge { color:var(--red); border-color:var(--red); }
+.l3 .level-badge { color:var(--amber); border-color:var(--amber); }
+.carrier-name { font-family:var(--mono); font-weight:700; font-size:14px; color:#E8EDF5; }
+.cat-label { font-size:11px; color:var(--muted); }
+.headline { font-size:13px; font-weight:500; color:var(--text); margin-bottom:4px; }
+.card-meta { font-family:var(--mono); font-size:9px; color:var(--dim); letter-spacing:.1em; }
+
+.card-body { padding:13px 16px; display:flex; flex-direction:column; gap:11px; }
+
+/* Forum post mockup (the "screenshot" replacement) */
+.post-mockup { background:var(--bg); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+.post-mockup-head { padding:7px 12px; background:var(--panel); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+.post-forum-tag { font-family:var(--mono); font-size:9px; color:var(--dim); letter-spacing:.1em; }
+.post-author { font-family:var(--mono); font-size:10px; color:var(--amber); }
+.post-date { font-family:var(--mono); font-size:9px; color:var(--dim); }
+.post-thread { font-family:var(--mono); font-size:9px; color:var(--muted); border-bottom:1px solid var(--border); padding:5px 12px; background:rgba(0,0,0,.2); }
+.post-quote { font-family:var(--mono); font-size:11px; color:#8A9BB5; font-style:italic; line-height:1.75; padding:10px 12px; }
+
+.vocab-row { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.vocab-lbl { font-family:var(--mono); font-size:9px; color:var(--dim); letter-spacing:.12em; }
+
+.takeaway { background:rgba(0,0,0,.25); border-radius:4px; padding:10px 14px; }
+.takeaway-lbl { font-family:var(--mono); font-size:9px; letter-spacing:.14em; color:var(--dim); margin-bottom:5px; }
+.takeaway-text { font-size:12px; line-height:1.65; }
+
+.card-foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.conf-row { display:flex; align-items:center; gap:3px; }
+.conf-lbl { font-family:var(--mono); font-size:9px; color:var(--dim); letter-spacing:.12em; margin-right:5px; }
+.pip { width:5px; height:14px; border-radius:1px; background:var(--border); }
+.l4 .pip.on { background:var(--red); }
+.l3 .pip.on { background:var(--amber); }
+.conf-val { font-family:var(--mono); font-size:10px; margin-left:4px; }
+.l4 .conf-val { color:var(--red); }
+.l3 .conf-val { color:var(--amber); }
+.view-link { font-family:var(--mono); font-size:10px; text-decoration:none; letter-spacing:.08em; }
+.l4 .view-link { color:var(--red); }
+.l3 .view-link { color:var(--amber); }
+
+/* Misc */
+.results-meta { font-family:var(--mono); font-size:9px; letter-spacing:.16em; color:var(--dim); margin-bottom:16px; }
+.no-signals-forum { font-family:var(--mono); font-size:11px; color:var(--dim); text-align:center; padding:30px 0; }
+.toast { position:fixed; bottom:20px; right:20px; background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px 16px; font-family:var(--mono); font-size:11px; display:none; z-index:9999; }
+.toast.show { display:block; }
+.toast.success { border-color:rgba(52,211,153,.4); color:var(--green); }
+.toast.error { border-color:rgba(255,68,68,.4); color:var(--red); }
+
+@media (max-width:768px) {
+  .layout { flex-direction:column; }
+  .sidebar { width:100%; border-right:none; border-bottom:1px solid var(--border); max-height:60vh; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Top bar ──────────────────────────────────────────────────────────── -->
+<div class="topbar">
+  <div class="brand">
+    <span class="brand-name">✈ AIRLINE EDGE PRO</span>
+    <span class="brand-tag">MULTI-FORUM INTELLIGENCE SCANNER</span>
+  </div>
+  <div id="hdr-status">● STANDBY</div>
+</div>
+
+<!-- ── Layout ─────────────────────────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────────────────── -->
+  <div class="sidebar">
+
+    <!-- API key -->
+    <div class="sidebar-section">
+      <div class="sec-label">ANTHROPIC API KEY</div>
+      <input type="password" id="api-key" placeholder="sk-ant-api03-…" autocomplete="off">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--dim);">
+        Saved locally · <a href="https://console.anthropic.com" target="_blank" style="color:var(--dim);">console.anthropic.com</a>
+      </div>
+    </div>
+
+    <!-- Scan controls -->
+    <div class="sidebar-section">
+      <div class="sec-label">SCAN SETTINGS</div>
+      <label>Look-back window</label>
+      <select id="hours">
+        <option value="24">Last 24 hours</option>
+        <option value="48" selected>Last 48 hours</option>
+        <option value="72">Last 72 hours</option>
+        <option value="168">Last 7 days</option>
+      </select>
+      <div class="sweep-track"><div class="sweep-glow" id="sweep"></div></div>
+      <button class="btn-primary" id="scan-btn" onclick="runScan()">▶  RUN SCAN NOW</button>
+      <button class="btn-secondary" id="clear-btn" style="display:none" onclick="clearResults()">↺ CLEAR RESULTS</button>
+    </div>
+
+    <!-- Stats (shown after scan) -->
+    <div class="sidebar-section" id="stats-section" style="display:none;">
+      <div class="sec-label">LAST SCAN</div>
+      <div class="stats-row">
+        <div class="stat-box l4"><div class="stat-val" id="stat-l4">0</div><div class="stat-lbl">LEVEL 4</div></div>
+        <div class="stat-box l3"><div class="stat-val" id="stat-l3">0</div><div class="stat-lbl">LEVEL 3</div></div>
+        <div class="stat-box"><div class="stat-val" id="stat-posts" style="color:var(--muted)">0</div><div class="stat-lbl">POSTS</div></div>
+      </div>
+      <div id="stat-meta" style="font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:4px;"></div>
+    </div>
+
+    <!-- Email distribution accordion -->
+    <div class="sidebar-section">
+      <div class="accordion-head" onclick="toggleAccordion('email')">
+        <div class="sec-label" style="margin:0;">EMAIL DISTRIBUTION</div>
+        <span class="chevron" id="chevron-email">▾</span>
+      </div>
+      <div class="accordion-body" id="body-email">
+        <div style="height:10px;"></div>
+        <label>SMTP host</label>
+        <input type="text" id="smtp-host" placeholder="smtp.gmail.com">
+        <label>SMTP port</label>
+        <input type="number" id="smtp-port" value="587">
+        <label>SMTP user (sender email)</label>
+        <input type="email" id="smtp-user" placeholder="you@gmail.com">
+        <label>SMTP password / app password</label>
+        <input type="password" id="smtp-pass" placeholder="App password">
+        <label>Test recipient</label>
+        <input type="email" id="test-email" placeholder="analyst@fund.com">
+        <button class="btn-small" style="width:100%;margin-bottom:4px;" onclick="testEmail()">Send test email</button>
+      </div>
+    </div>
+
+    <!-- Recurring schedule accordion -->
+    <div class="sidebar-section">
+      <div class="accordion-head" onclick="toggleAccordion('sched')">
+        <div class="sec-label" style="margin:0;">RECURRING SCANS</div>
+        <span class="chevron" id="chevron-sched">▾</span>
+      </div>
+      <div class="accordion-body" id="body-sched">
+        <div style="height:10px;"></div>
+        <label>Recipient emails (comma-separated)</label>
+        <input type="text" id="sched-emails" placeholder="analyst@fund.com, pm@fund.com">
+        <label>Frequency</label>
+        <select id="sched-freq">
+          <option value="every_6h">Every 6 hours</option>
+          <option value="every_12h" selected>Every 12 hours</option>
+          <option value="every_24h">Every 24 hours</option>
+          <option value="every_48h">Every 48 hours</option>
+        </select>
+        <label>Look-back window</label>
+        <select id="sched-hours">
+          <option value="24">Last 24 hours</option>
+          <option value="48" selected>Last 48 hours</option>
+          <option value="72">Last 72 hours</option>
+        </select>
+        <button class="btn-small" style="width:100%;margin-bottom:10px;" onclick="createSchedule()">＋ Create schedule</button>
+        <div class="sec-label">ACTIVE SCHEDULES</div>
+        <div id="sched-list"><div style="font-family:var(--mono);font-size:10px;color:var(--dim);">None configured</div></div>
+      </div>
+    </div>
+
+  </div>
+  <!-- ── End sidebar ── -->
+
+  <!-- ── Main content ─────────────────────────────────────────────────── -->
+  <div class="content">
+
+    <!-- Forum tabs -->
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('flyertalk')" id="tab-flyertalk">
+        FlyerTalk <span class="tab-count" id="count-flyertalk">0</span>
+      </div>
+      <div class="tab" onclick="showTab('pprune')" id="tab-pprune">
+        PPRuNe <span class="tab-count" id="count-pprune">0</span>
+      </div>
+      <div class="tab" onclick="showTab('airlinersnet')" id="tab-airlinersnet">
+        Airliners.net <span class="tab-count" id="count-airlinersnet">0</span>
+      </div>
+      <div class="tab" onclick="showTab('apc')" id="tab-apc">
+        Airline Pilot Central <span class="tab-count" id="count-apc">0</span>
+      </div>
+    </div>
+
+    <!-- Feed -->
+    <div class="feed" id="feed">
+      <div class="state-center" style="opacity:.3;">
+        <div class="state-icon">📡</div>
+        <div class="state-label" style="color:var(--muted);">SIGNAL FEED IDLE</div>
+        <div class="state-hint" style="color:var(--dim);">
+          Configure your API key, select a look-back window, then run a scan across all four forums.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ── JavaScript ──────────────────────────────────────────────────────── -->
+<script>
+const BASE = '';   // Empty = same origin (Flask backend). Change to 'http://localhost:5050' if running separately.
+
+const CAT_ICONS = { Labor:'✊', Guidance:'📊', Revenue:'💰', Corporate:'🏢', Operational:'✈', Regulatory:'⚖', Fleet:'🛫', Internal:'🔒' };
+const SCAN_MSGS = ['SCRAPING FLYERTALK…','SCRAPING PPRUNE…','SCRAPING AIRLINERS.NET…','SCRAPING AIRLINE PILOT CENTRAL…','SENDING TO CLAUDE…','COMPILING SIGNALS…'];
+const FORUM_KEYS = { 'FlyerTalk':'flyertalk', 'PPRuNe':'pprune', 'Airliners.net':'airlinersnet', 'Airline Pilot Central':'apc' };
+const FORUM_NAMES = { flyertalk:'FlyerTalk', pprune:'PPRuNe', airlinersnet:'Airliners.net', apc:'Airline Pilot Central' };
+
+let currentTab = 'flyertalk';
+let currentResults = null;
+let scanMsgInterval = null;
+let msgIdx = 0;
+
+// ── API Key persistence ──────────────────────────────────────────────────────
+const keyInput = document.getElementById('api-key');
+const savedKey = localStorage.getItem('ae_api_key');
+if (savedKey) keyInput.value = savedKey;
+keyInput.addEventListener('input', () => localStorage.setItem('ae_api_key', keyInput.value.trim()));
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+function setStatus(txt, color) {
+  const el = document.getElementById('hdr-status');
+  el.textContent = txt;
+  el.style.color = color || 'var(--dim)';
+}
+
+function toast(msg, type = 'success') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `toast show ${type}`;
+  setTimeout(() => el.className = 'toast', 3500);
+}
+
+function toggleAccordion(id) {
+  const body    = document.getElementById(`body-${id}`);
+  const chevron = document.getElementById(`chevron-${id}`);
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function showTab(key) {
+  currentTab = key;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`tab-${key}`).classList.add('active');
+  if (currentResults) renderFeed(currentResults);
+}
+
+// ── Signal card ──────────────────────────────────────────────────────────────
+function buildCard(sig) {
+  const isL4    = sig.alert_level === 'LEVEL 4';
+  const cls     = isL4 ? 'l4' : 'l3';
+  const acColor = isL4 ? 'var(--red)' : 'var(--amber)';
+  const catIcon = CAT_ICONS[sig.category] || '📌';
+  const conf    = Math.min(5, Math.max(0, sig.confidence || 0));
+
+  const pips    = [1,2,3,4,5].map(n =>
+    `<div class="pip${n <= conf ? ' on' : ''}"></div>`).join('');
+
+  const terms   = (sig.insider_terms || []).map(t =>
+    `<span class="tag">${t}</span>`).join('');
+
+  const vocab   = terms
+    ? `<div class="vocab-row"><span class="vocab-lbl">INSIDER VOCAB:</span>${terms}</div>` : '';
+
+  return `
+<div class="signal-card ${cls}">
+  <div class="card-head ${cls}">
+    <div class="card-head-row1">
+      <span class="level-badge">${isL4 ? '⚡' : '⚠'} ${sig.alert_level}</span>
+      <span class="carrier-name">${sig.carrier || ''}</span>
+      <span class="cat-label">${catIcon} ${sig.category || ''}</span>
+    </div>
+    <div class="headline">${sig.headline || ''}</div>
+    <div class="card-meta">${sig.subforum || ''} · by ${sig.author || 'Unknown'}</div>
+  </div>
+  <div class="card-body">
+
+    <!-- Forum post mockup -->
+    <div class="post-mockup">
+      <div class="post-mockup-head">
+        <span class="post-forum-tag">${sig.subforum || ''}</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="post-author">${sig.author || 'Unknown'}</span>
+          <span class="post-date">${sig.post_date || ''}</span>
+        </div>
+      </div>
+      <div class="post-thread">Thread: ${(sig.subforum || '').split('›').pop().trim()}</div>
+      <div class="post-quote">"${sig.signal_quote || ''}"</div>
+    </div>
+
+    ${vocab}
+
+    <div class="takeaway">
+      <div class="takeaway-lbl">ANALYST NOTE</div>
+      <div class="takeaway-text">${sig.analyst_note || ''}</div>
+    </div>
+
+    <div class="card-foot">
+      <div class="conf-row">
+        <span class="conf-lbl">CONF</span>${pips}
+        <span class="conf-val">${conf}/5</span>
+      </div>
+      <a class="view-link ${cls}" href="${sig.url || '#'}" target="_blank" rel="noopener">→ VIEW ORIGINAL POST</a>
+    </div>
+
+  </div>
+</div>`;
+}
+
+// ── Render feed ───────────────────────────────────────────────────────────────
+function renderFeed(result) {
+  const byForum = result.signals_by_forum || {};
+  const ts      = (result.scan_timestamp || '').replace('T', ' ').slice(0, 19);
+  const elapsed = result.scan_duration_s || 0;
+  const hours   = result.hours_covered || 48;
+
+  // Update tab counts
+  const keyMap = {};
+  for (const [fname, fkey] of Object.entries(FORUM_KEYS)) {
+    const signals = byForum[fname] || [];
+    document.getElementById(`count-${fkey}`).textContent = signals.length;
+    keyMap[fkey] = signals;
+  }
+
+  const signals = keyMap[currentTab] || [];
+  let html = `<div class="results-meta">${result.total_signals} SIGNAL${result.total_signals !== 1 ? 'S' : ''} · ${ts} UTC · ${elapsed}s · ${hours}h WINDOW</div>`;
+
+  if (signals.length === 0) {
+    html += `<div class="no-signals-forum">NO SIGNALS IN ${FORUM_NAMES[currentTab].toUpperCase()} FOR THIS WINDOW</div>`;
+  } else {
+    html += signals.map(buildCard).join('');
+  }
+
+  document.getElementById('feed').innerHTML = html;
+}
+
+// ── Clear ────────────────────────────────────────────────────────────────────
+function clearResults() {
+  currentResults = null;
+  document.getElementById('stats-section').style.display = 'none';
+  document.getElementById('clear-btn').style.display = 'none';
+  Object.keys(FORUM_KEYS).forEach(k => {
+    document.getElementById(`count-${FORUM_KEYS[k]}`).textContent = '0';
+  });
+  setStatus('● STANDBY', 'var(--dim)');
+  document.getElementById('feed').innerHTML = `
+    <div class="state-center" style="opacity:.3;">
+      <div class="state-icon">📡</div>
+      <div class="state-label" style="color:var(--muted);">SIGNAL FEED IDLE</div>
+      <div class="state-hint" style="color:var(--dim);">Configure your API key and run a scan.</div>
+    </div>`;
+}
+
+// ── Run scan ─────────────────────────────────────────────────────────────────
+async function runScan() {
+  const apiKey = keyInput.value.trim();
+  if (!apiKey) { keyInput.focus(); keyInput.style.borderColor = 'var(--red)'; setTimeout(() => keyInput.style.borderColor = '', 2000); return; }
+
+  const hours  = document.getElementById('hours').value;
+  const btn    = document.getElementById('scan-btn');
+  btn.disabled = true;
+  document.getElementById('sweep').classList.add('on');
+  document.getElementById('clear-btn').style.display = 'none';
+  document.getElementById('stats-section').style.display = 'none';
+  setStatus('● SCANNING', 'var(--amber)');
+  msgIdx = 0;
+  btn.textContent = SCAN_MSGS[0];
+
+  clearInterval(scanMsgInterval);
+  scanMsgInterval = setInterval(() => {
+    msgIdx = Math.min(msgIdx + 1, SCAN_MSGS.length - 1);
+    btn.textContent = SCAN_MSGS[msgIdx];
+  }, 14000);  // roughly one per forum + analysis
+
+  document.getElementById('feed').innerHTML = `
+    <div class="state-center">
+      <div style="font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.1em;margin-bottom:16px;">SCAN IN PROGRESS — ALL FOUR FORUMS</div>
+      <div class="scan-steps">
+        ${SCAN_MSGS.map((m, i) => `<div class="scan-step${i===0?' active':''}" id="step${i}"><span class="sicon">${i===0?'›':'·'}</span>${m}</div>`).join('')}
+      </div>
+    </div>`;
+
+  // Live step updater
+  const stepInterval = setInterval(() => {
+    SCAN_MSGS.forEach((_, i) => {
+      const el = document.getElementById(`step${i}`);
+      if (!el) return;
+      const icon = el.querySelector('.sicon');
+      if (i < msgIdx) { el.className='scan-step done'; if(icon) icon.textContent='✓'; }
+      else if (i === msgIdx) { el.className='scan-step active'; if(icon) icon.textContent='›'; }
+    });
+  }, 200);
+
+  try {
+    const res  = await fetch(`${BASE}/api/scan`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ api_key: apiKey, hours: parseInt(hours) }),
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+
+    clearInterval(scanMsgInterval);
+    clearInterval(stepInterval);
+    document.getElementById('sweep').classList.remove('on');
+    btn.disabled = false;
+    btn.textContent = '▶  RUN SCAN NOW';
+    document.getElementById('clear-btn').style.display = 'block';
+    currentResults = data;
+
+    // Update stats
+    const byForum = data.signals_by_forum || {};
+    const allSigs = Object.values(byForum).flat();
+    const l4 = allSigs.filter(s => s.alert_level === 'LEVEL 4').length;
+    const l3 = allSigs.filter(s => s.alert_level === 'LEVEL 3').length;
+    document.getElementById('stat-l4').textContent    = l4;
+    document.getElementById('stat-l3').textContent    = l3;
+    document.getElementById('stat-posts').textContent = Object.values(data.posts_scraped || {}).reduce((a,b) => a+b, 0);
+    document.getElementById('stat-meta').textContent  = `${data.scan_duration_s}s · ${data.hours_covered}h window`;
+    document.getElementById('stats-section').style.display = 'block';
+    setStatus(`● ${data.total_signals} SIGNAL${data.total_signals !== 1 ? 'S' : ''} · ${data.scan_duration_s}s`, data.total_signals > 0 ? 'var(--green)' : 'var(--muted)');
+
+    renderFeed(data);
+
+  } catch (e) {
+    clearInterval(scanMsgInterval);
+    clearInterval(stepInterval);
+    document.getElementById('sweep').classList.remove('on');
+    btn.disabled = false;
+    btn.textContent = '▶  RUN SCAN NOW';
+    setStatus('● ERROR', 'var(--red)');
+    document.getElementById('feed').innerHTML = `
+      <div style="background:rgba(255,68,68,.07);border:1px solid rgba(255,68,68,.3);border-left:3px solid var(--red);border-radius:6px;padding:14px 16px;">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--red);margin-bottom:6px;">SCAN ERROR</div>
+        <div style="font-size:13px;color:var(--red);">${e.message}</div>
+      </div>`;
+  }
+}
+
+// ── Email test ───────────────────────────────────────────────────────────────
+async function testEmail() {
+  const payload = {
+    email:     document.getElementById('test-email').value.trim(),
+    smtp_host: document.getElementById('smtp-host').value.trim(),
+    smtp_port: document.getElementById('smtp-port').value,
+    smtp_user: document.getElementById('smtp-user').value.trim(),
+    smtp_pass: document.getElementById('smtp-pass').value,
+  };
+  if (!payload.email || !payload.smtp_host) { toast('Email and SMTP host required', 'error'); return; }
+  try {
+    const res  = await fetch(`${BASE}/api/test-email`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+    const data = await res.json();
+    toast(data.success ? '✓ Test email sent' : '✗ Email failed — check SMTP settings', data.success ? 'success' : 'error');
+  } catch (e) { toast(`Error: ${e.message}`, 'error'); }
+}
+
+// ── Schedules ────────────────────────────────────────────────────────────────
+async function loadSchedules() {
+  try {
+    const res   = await fetch(`${BASE}/api/schedules`);
+    const list  = await res.json();
+    const el    = document.getElementById('sched-list');
+    if (!list.length) { el.innerHTML = '<div style="font-family:var(--mono);font-size:10px;color:var(--dim);">None configured</div>'; return; }
+    el.innerHTML = list.map(s => `
+      <div class="sched-item">
+        <div class="sched-info">
+          <div class="sched-email">${(s.emails || []).join(', ')}</div>
+          <div class="sched-meta">${s.frequency.replace(/_/g,' ')} · ${s.hours}h window</div>
+          <div class="sched-meta">Next: ${s.next_run ? s.next_run.replace('T',' ').slice(0,16)+' UTC' : 'unknown'}</div>
+        </div>
+        <button class="btn-danger" onclick="deleteSchedule('${s.id}')">✕</button>
+      </div>`).join('');
+  } catch (e) { /* server not available */ }
+}
+
+async function createSchedule() {
+  const apiKey = keyInput.value.trim();
+  if (!apiKey) { toast('API key required', 'error'); return; }
+  const emails = document.getElementById('sched-emails').value.trim();
+  if (!emails)  { toast('At least one email required', 'error'); return; }
+
+  const payload = {
+    api_key:   apiKey,
+    emails:    emails,
+    frequency: document.getElementById('sched-freq').value,
+    hours:     parseInt(document.getElementById('sched-hours').value),
+    smtp: {
+      smtp_host: document.getElementById('smtp-host').value.trim(),
+      smtp_port: parseInt(document.getElementById('smtp-port').value),
+      smtp_user: document.getElementById('smtp-user').value.trim(),
+      smtp_pass: document.getElementById('smtp-pass').value,
+    },
+  };
+
+  try {
+    const res  = await fetch(`${BASE}/api/schedules`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    toast('✓ Schedule created', 'success');
+    loadSchedules();
+  } catch (e) { toast(`Error: ${e.message}`, 'error'); }
+}
+
+async function deleteSchedule(id) {
+  try {
+    await fetch(`${BASE}/api/schedules/${id}`, { method:'DELETE' });
+    toast('Schedule removed', 'success');
+    loadSchedules();
+  } catch (e) { toast(`Error: ${e.message}`, 'error'); }
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+loadSchedules();
+</script>
+</body>
+</html>

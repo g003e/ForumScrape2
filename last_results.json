@@ -1,0 +1,235 @@
+{
+  "scan_id": "20260624_212249",
+  "scan_timestamp": "2026-06-24T21:22:49.131577Z",
+  "scan_duration_s": 399.2,
+  "hours_covered": 48,
+  "posts_scraped": {
+    "FlyerTalk": 20,
+    "PPRuNe": 25,
+    "Airliners.net": 0,
+    "Airline Pilot Central": 30
+  },
+  "total_signals": 11,
+  "signals_by_forum": {
+    "FlyerTalk": [],
+    "PPRuNe": [
+      {
+        "alert_level": "LEVEL 3",
+        "carrier": "Virgin Atlantic (VS)",
+        "category": "Operational",
+        "headline": "Virgin Atlantic engine failure forces Atlantic diversion Shannon",
+        "signal_quote": "According to my friends, there was a strange mechanical noise and the cabin filled with smoke. They were initially told it was an air conditioning problem but it was actually an engine failure. Diversion into Shannon with the usual fire trucks standing by. An aircraft was dispatched from London and the passengers arrived back just after the curfew at 0430 hrs.",
+        "author": "Unknown",
+        "post_date": "05:29",
+        "subforum": "PPRuNe \u203a Rumours & News \u203a VS165 London-Montego Bay Atlantic Turnback",
+        "url": "https://www.pprune.org/rumours-news/672198-vs165-london-montego-bay-atlantic-turnback.html",
+        "insider_terms": [
+          "diversion",
+          "engine failure",
+          "turnback"
+        ],
+        "confidence": 2,
+        "analyst_note": "Isolated single-event engine failure on a widebody transatlantic service. Investor relevance is limited unless a systemic fleet-wide issue emerges across VS's A330/A350 fleet. Could surface AOG costs, spare aircraft utilisation pressure, and EU261 compensation liability. Monitor for repeat occurrences or fleet-wide grounding orders from EASA."
+      },
+      {
+        "alert_level": "LEVEL 4",
+        "carrier": "Boeing (BA)",
+        "category": "Operational",
+        "headline": "FAA investigates Boeing 787 structural integrity whistleblower claims",
+        "signal_quote": "Claims that Boeing knew of safety flaws in the manufacture of one of its largest passenger jet aircraft, but covered them up to speed production, are under investigation by the Federal Aviation Administration (FAA), according to reports. The information came from a whistleblower inside the beleaguered US aircraft maker, and relates to the structural integrity of the 787 Dreamliner jet, a report published by the New York Times alleges. The engineer, identified as Sam Salehpour, told the [NYT].",
+        "author": "Unknown",
+        "post_date": "13:57",
+        "subforum": "PPRuNe \u203a Rumours & News \u203a Latest Boeing News",
+        "url": "https://www.pprune.org/rumours-news/658567-latest-boeing-news.html",
+        "insider_terms": [
+          "FAA",
+          "whistleblower",
+          "787 Dreamliner",
+          "structural integrity"
+        ],
+        "confidence": 4,
+        "analyst_note": "Active FAA investigation into 787 structural manufacturing integrity, compounded by existing MAX scrutiny, represents a material risk to Boeing's production ramp, delivery schedules, and lessor/airline customer confidence. A potential 787 fleet inspection or grounding order would cascade into ASM capacity reductions for carriers heavily dependent on the Dreamliner (e.g., United, ANA, Ethiopian). Second-order effects include delivery deferral provisions, lease amendment negotiations, and heightened litigation exposure for Boeing."
+      },
+      {
+        "alert_level": "LEVEL 3",
+        "carrier": "Philippine Airlines (PAL)",
+        "category": "Corporate",
+        "headline": "Philippine Airlines confirmed joining oneworld alliance",
+        "signal_quote": "https://www.oneworld.com/members/philippine-airlines A new member for the alliance, whilst not a major world player they do have a decent Asian network and also service North America and Australia. If they get to resume London flights there might be some decent connections available on their network.",
+        "author": "Unknown",
+        "post_date": "02:06",
+        "subforum": "PPRuNe \u203a Rumours & News \u203a Philippine Airlines to join OneWorld Alliance",
+        "url": "https://www.pprune.org/rumours-news/672376-philippine-airlines-join-oneworld-alliance.html",
+        "insider_terms": [
+          "oneworld",
+          "alliance",
+          "interline",
+          "codeshare"
+        ],
+        "confidence": 3,
+        "analyst_note": "oneworld membership grants PAL access to FFP reciprocity, codeshare agreements, and interline revenues with American, British Airways, Cathay Pacific and Qantas, potentially improving RASM on thin transpacific and Australia routes. For existing oneworld carriers, PAL's Southeast Asian feed network adds connectivity value with limited cannibalization risk. Watch for formal codeshare announcements with AA and BA that could shift premium corporate traffic flows through Manila."
+      },
+      {
+        "alert_level": "LEVEL 4",
+        "carrier": "Emirates (EK), Etihad (EY), Qatar Airways (QR)",
+        "category": "Operational",
+        "headline": "Kuwait airport missile strike; Gulf airspace disruptions threaten carrier operations",
+        "signal_quote": "Iranian drones struck the passenger terminal at Kuwait International Airport on Wednesday, killing one person and causing significant damage to vital facilities, Kuwait's Foreign Ministry said. Kuwait's Health Ministry said at least 63 people were wounded, with seven requiring major surgery. The attack also caused significant damage, including to diplomatic missions. Bahrain airspace has also been temporarily closed due to Iranian attacks. EK, EY and QR are operating passenger and cargo flights as if nothing much is going on.",
+        "author": "Unknown",
+        "post_date": "09:44",
+        "subforum": "PPRuNe \u203a Rumours & News \u203a Kuwait City Airport attacked by missiles",
+        "url": "https://www.pprune.org/rumours-news/672254-kuwait-city-airport-attacked-missiles.html",
+        "insider_terms": [
+          "airspace closure",
+          "diversion",
+          "Hormuz",
+          "NOTAM"
+        ],
+        "confidence": 4,
+        "analyst_note": "Direct strikes on Gulf airport infrastructure and Bahrain airspace closures represent acute operational and financial risk for Dubai, Abu Dhabi, and Doha-based mega-carriers. Route diversions around closed airspace materially increase fuel burn and block-hour costs (CASM pressure), while corporate and leisure demand destruction from perceived safety risk could suppress RASM. Aircraft lessor exposure to Gulf-based fleets warrants monitoring; war-risk insurance premiums for the region are likely spiking, adding to non-fuel CASM."
+      }
+    ],
+    "Airliners.net": [],
+    "Airline Pilot Central": [
+      {
+        "alert_level": "LEVEL 3",
+        "carrier": "Ryanair (RYA.L), European carriers broadly",
+        "category": "Guidance",
+        "headline": "Ryanair CEO flags no European jet fuel supply disruption through mid-July",
+        "signal_quote": "Our fuel suppliers as recently as this week have confirmed they expect no supply disruption right out to the middle of July, and the situation continues to improve, Ryanair CEO Michael O'Leary said on Monday. The airline boss said he is now confident that rising fuel imports from West Africa, the U.S. and Norway are making up for reduced volumes from the Middle East, caused by the blockade of most tanker traffic through the Strait of Hormuz.",
+        "author": "Unknown",
+        "post_date": "01:10 PM",
+        "subforum": "APC \u203a Major (All) \u203a European Dilemma",
+        "url": "https://www.airlinepilotforums.com/major/153036-european-dilemma.html",
+        "insider_terms": [
+          "CASM",
+          "fuel supply",
+          "Hormuz",
+          "hedging"
+        ],
+        "confidence": 3,
+        "analyst_note": "O'Leary's public reassurance on European fuel supply through mid-July is a near-term positive for European carrier CASM guidance, reducing the tail risk of operational groundings or demand destruction from fuel unavailability. However, supply diversification via longer-haul import routes implies structurally elevated fuel costs relative to pre-Hormuz closure baselines. Carriers with stronger fuel hedging books (e.g., Ryanair, Wizz) are relatively insulated; unhedged or lightly hedged operators face ongoing CASM headwinds."
+      },
+      {
+        "alert_level": "LEVEL 3",
+        "carrier": "Delta Air Lines (DAL)",
+        "category": "Labor",
+        "headline": "Delta pilot contract opener positions released amid negotiations",
+        "signal_quote": "What are the odds that we will see the openers today? Im pretty sure we won't get to see anything until there is a TA to vote on. In the grand scheme of things, this is all silly / overhyped to see what the openers are. Both sides will be intentionally vague on purpose. The podcast released on Friday did seem to indicate that there would be a comm out today with at least something...",
+        "author": "Unknown",
+        "post_date": "01:17 PM",
+        "subforum": "APC \u203a Delta \u203a Openers today?",
+        "url": "https://www.airlinepilotforums.com/delta/152680-openers-today.html",
+        "insider_terms": [
+          "TA",
+          "openers",
+          "MEC",
+          "contract",
+          "ALPA"
+        ],
+        "confidence": 3,
+        "analyst_note": "Release of contract opener positions signals formal commencement of Delta pilot contract negotiations; the eventual TA will be a key CASM driver for DAL given pilots represent the largest single labor cost line. Market will focus on pay rate escalation, scope clause changes (regional feed implications), and scheduling provisions. Any indication of an accelerated or contentious timeline could pressure DAL's labor cost guidance and forward CASM-ex estimates."
+      },
+      {
+        "alert_level": "LEVEL 3",
+        "carrier": "Delta Air Lines (DAL)",
+        "category": "Operational",
+        "headline": "Delta cancellations spike to 217 amid apparent crew staffing strain",
+        "signal_quote": "156 cancellations? It must be those greedy pilots refusing to pick up even more extra flying. The system stopped rewarding greed. RIP banked PB. We're up to 217 now. I had to call in sick for a 2 day, 6 hours before report. All 4 legs canceled, and I got GFB'd.",
+        "author": "Unknown",
+        "post_date": "06:43 AM",
+        "subforum": "APC \u203a Delta \u203a Cancel/sick/GFB thread drift",
+        "url": "https://www.airlinepilotforums.com/delta/152941-cancel-sick-gfb-thread-drift.html",
+        "insider_terms": [
+          "GFB",
+          "cancellations",
+          "sick",
+          "crew resources",
+          "PB"
+        ],
+        "confidence": 2,
+        "analyst_note": "A single-day cancellation count of 217 at Delta would be operationally significant and indicative of crew resource management stress, potentially linked to ongoing contract negotiations dynamics (work-to-rule or passive sick-out behavior). Elevated cancellation rates directly pressure PRASM through rebooking dilution and drive irregular operations costs. Investors should cross-reference with DOT on-time and cancellation data releases; if sustained, this could negatively affect Q2 unit revenue guidance."
+      },
+      {
+        "alert_level": "LEVEL 3",
+        "carrier": "Delta Air Lines (DAL)",
+        "category": "Operational",
+        "headline": "ATL narrowbody open time surge signals summer staffing strain",
+        "signal_quote": "Go look at ATL320B open time right now, there are three full pages for just today. That's AFTER 17 QS/GS/IA and a handful of reserve assignments have been handed out.",
+        "author": "crewdawg",
+        "post_date": "07:02 PM",
+        "subforum": "APC \u203a Delta \u203a Delta Flight Cancellations",
+        "url": "https://www.airlinepilotforums.com/delta/152936-delta-flight-cancellations.html",
+        "insider_terms": [
+          "open time",
+          "QS",
+          "GS",
+          "IA",
+          "reserve"
+        ],
+        "confidence": 3,
+        "analyst_note": "Extensive uncovered open time on A320 Atlanta flying after exhausting quick-sit, ground-stop, and irregular-operations assignments suggests a meaningful pilot coverage gap heading into peak summer. This is a leading indicator of cancellation risk that could pressure DAL's Q2/Q3 RASM if cancellation rates become newsworthy. Second-order effect: incremental overtime costs (TFP/premium pay) would lift CASM-ex and compress margins relative to current guidance."
+      },
+      {
+        "alert_level": "LEVEL 3",
+        "carrier": "Delta Air Lines (DAL)",
+        "category": "Labor",
+        "headline": "PB Day policy reversal risks pilot morale and work-to-rule risk",
+        "signal_quote": "Hats off for earned, but indefinitely postponed vacation PB days? Hard to not get wrapped up in doomerism, but practically speaking it would be unlikely for the company to try this. They cannot simply pick which weeks/pilots to cancel. They must first offer a voluntary proffer to all pilots in the category in seniority order.",
+        "author": "Unknown (quoting tennisguru)",
+        "post_date": "06:37 AM",
+        "subforum": "APC \u203a Delta \u203a PB Days: Will Vacations Be Cancelled?",
+        "url": "https://www.airlinepilotforums.com/delta/153194-pb-days-will-vacations-cancelled.html",
+        "insider_terms": [
+          "PB Days",
+          "PWA",
+          "proffer",
+          "inverse seniority",
+          "MEC"
+        ],
+        "confidence": 2,
+        "analyst_note": "An RG (likely a senior Delta scheduling/VP executive) email curtailing Preferential Bidding Days has generated visible pilot community backlash, a classic precursor to work-to-rule behaviour or elevated sick-out risk during the high-demand summer period. Contractual constraints around vacation cancellations (voluntary proffer first, inverse seniority for involuntary, $1,500 deposit reimbursement) limit management's operational flexibility and could raise CASM-ex if incremental reserve coverage is required. Investors should monitor ALPA MEC communications for any formal grievance filing, which would escalate this to LEVEL 4."
+      },
+      {
+        "alert_level": "LEVEL 3",
+        "carrier": "Delta Air Lines (DAL)",
+        "category": "Fleet",
+        "headline": "MAX-10 training readiness concerns may delay capacity ramp",
+        "signal_quote": "Curious how much hiring will come with the MAX10 certification. Let alone all the training required for the MAX qual to get everyone checked out. Surprised we havent gotten a head start on it. Worries me we either dont believe its very close or that were gonna be behind the curve when it finally does. With every new CQ cycle, we are one CQ cycle away from adding a day of MAX training!",
+        "author": "Avgeek7248 / iLikeMoose",
+        "post_date": "07:02 PM",
+        "subforum": "APC \u203a Delta \u203a 737 MAX Thread Drift",
+        "url": "https://www.airlinepilotforums.com/delta/152082-737-max-thread-drift.html",
+        "insider_terms": [
+          "CQ",
+          "MAX qual",
+          "MAX10",
+          "new hire classes",
+          "deliveries"
+        ],
+        "confidence": 2,
+        "analyst_note": "Pilot community commentary indicates Delta has not yet commenced MAX-10 ground/sim training integration into CQ cycles, suggesting the airline may face a training bottleneck upon FAA certification that delays revenue entry into service. This is relevant to ASM growth assumptions embedded in consensus models if MAX-10 inductions slip; it also implies incremental CASM-ex pressure from accelerated training costs whenever the program does launch. Aircraft lessor counterparties (e.g., Air Lease, SMBC) with DAL MAX-10 exposure should monitor delivery timeline risk."
+      },
+      {
+        "alert_level": "LEVEL 3",
+        "carrier": "Delta Air Lines (DAL)",
+        "category": "Fleet",
+        "headline": "717 fleet reactivation to 80 aircraft signals aggressive capacity rebuild",
+        "signal_quote": "16 more 717s reactivated bringing the fleet total to 80, just 13 below the Pre-COVID peak. Announced on Skyhub by the 717 Chief Standards Pilot. Not sure if the recent AE accounted for it but since it's raining Green on the 717 I doubt it.",
+        "author": "Trip7",
+        "post_date": "02:13 PM",
+        "subforum": "APC \u203a Delta \u203a Any 'Latest & Greatest about Delta?' Part 2",
+        "url": "https://www.airlinepilotforums.com/delta/137280-any-latest-greatest-about-delta-part-2-a.html",
+        "insider_terms": [
+          "AE",
+          "Skyhub",
+          "Green",
+          "Chief Standards Pilot",
+          "reactivated"
+        ],
+        "confidence": 2,
+        "analyst_note": "Reactivation of 16 additional 717s to reach 80 total\u2014near pre-COVID peak\u2014represents a meaningful unannounced capacity addition on regional/thin routes that may not yet be reflected in published ASM guidance. However, the concurrent observation that there are insufficient Captains to crew the expanded fleet introduces a staffing constraint that could limit actual ASM realisation and elevate CASM-ex through premium pay. If the acceleration was not captured in the most recent analyst estimate update ('AE'), this could represent a positive surprise to domestic capacity\u2014but execution risk is material given the noted Captain shortage."
+      }
+    ]
+  }
+}
